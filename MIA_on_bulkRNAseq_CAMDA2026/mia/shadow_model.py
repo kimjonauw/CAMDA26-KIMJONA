@@ -9,10 +9,10 @@ from torch.utils.data import DataLoader, TensorDataset
 
 torch.set_float32_matmul_precision('high')
 
-_nd_brca = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+_nd_brca = os.path.abspath(os.path.join(
+    os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
     "..", "CAMDA25_NoisyDiffusion", "TCGA-BRCA",
-)
+))
 if _nd_brca not in sys.path:
     sys.path.insert(0, _nd_brca)
 from model import EmbeddedDiffusion, DiffusionTrainer

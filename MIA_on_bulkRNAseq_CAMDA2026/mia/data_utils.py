@@ -46,7 +46,8 @@ def load_challenge_synthetic(dataset_name):
         X : np.ndarray, shape (n_syn, 978)
     """
     ds = config.DATASETS[dataset_name]
-    df = pd.read_csv(ds["synthetic_csv"])
+    synthetic_csv_path = ds["synthetic_csv"].replace("../", "/home/kimjona/CAMDA26/")
+    df = pd.read_csv(synthetic_csv_path)
     return df.values.astype(np.float32)
 
 
